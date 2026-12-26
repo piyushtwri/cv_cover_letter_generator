@@ -3,3 +3,6 @@
 .git
 __pycache__/
 vectorstore/
+cv.txt
+*.pdf
+*.docx

@@ -16,7 +16,7 @@ def ask(prompt):
     )
     return response.choices[0].message.content
 
-EXTRACT_INSTRUCTIONS = """
+EXTRACT_JOB_INFO_PROMPT= """
 Extract the job details from the advert and return only valid JSON with these keys:
 - role: string
 - company: string
@@ -29,19 +29,45 @@ If something is missing, use an empty string, or an empty list for skills.
 Return only valid JSON 
 """
 
+
+
 def extract_job(advert):
     response = client.chat.completions.create(
         model=MODEL,
-        messages=[{"role": "system", "content":EXTRACT_INSTRUCTIONS},
+        messages=[{"role": "system", "content":EXTRACT_JOB_INFO_PROMPT},
                   {"role": "user", "content":advert},],
         temperature=0,
         response_format={"type": "json_object"}
     )
     return json.loads(response.choices[0].message.content)
 
-if __name__=="__main__":
-    # print(ask("In one sentence, what makes a good cover letter?"))
-    advert = """Acme Health is hiring a Data Scientist in Pune.
-    You will build time series models in Python and deploy them with Docker.
-    Experience with LLMs is a plus."""
-    print(extract_job(advert))
+
+EXTRACT_CV_PROMPT = """
+Extract these details from the CV and return only valid JSON with these keys:
+- candidate_name: string
+- skills: list of short strings
+- jobs: list of objects, each {"name": "", "skills": [], "description": "", "link": ""}
+- projects: list of objects, each {"name": "", "skills": [], "description": "", "link": ""}
+For jobs, name is the job title.
+Use only what is in the CV, nothing from outside.
+If something is missing, use an empty string, or an empty list for skills, jobs and projects.
+Return only valid JSON 
+"""
+def extract_cv(cv_text):
+    response = client.chat.completions.create(
+        model =MODEL,
+        messages =[{"role": "system", "content":EXTRACT_CV_PROMPT},
+                  {"role": "user", "content":cv_text},] ,
+        temperature=0,
+        response_format={"type": "json_object"}
+    )
+    return json.loads(response.choices[0].message.content)
+
+
+
+if __name__ == "__main__":
+    with open("cv.txt", encoding="utf-8") as file:
+        cv = extract_cv(file.read())
+    print(len(cv["jobs"]), "jobs,", len(cv["projects"]), "projects")
+    for item in cv["jobs"] + cv["projects"]:
+        print("-", item["name"], item["skills"])

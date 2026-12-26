@@ -1,2 +1,4 @@
 groq==1.7.0
 python-dotenv==1.2.5
+chromadb==1.5.9
+tokenizers==0.23.3
