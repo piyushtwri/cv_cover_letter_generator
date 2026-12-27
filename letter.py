@@ -13,6 +13,8 @@ You are the candidate named in the facts. Write a cover letter for the job in th
 - If any field is empty dont write about it.
 - strictly stick to cv provided details.
 - Return only the letter, with no placeholders.
+- Don't hint at skills or experience that aren't in the facts, and don't add details about the company or role that the advert doesn't give.
+- End with one short closing sentence.
 
 """
 def write_leter(job, cv, matches):
@@ -43,4 +45,5 @@ if __name__ == "__main__":
     advert = """Acme Health is hiring a Data Scientist in Pune.
     You will build time series models in Python and deploy them with Docker.
     Experience with LLMs is a plus."""
-    print(create_letter(read_cv("cv.pdf"), advert))
+    with open("cv.pdf", "rb") as file:
+        print(create_letter(read_cv(file, "cv.pdf"), advert))
