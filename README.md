@@ -19,7 +19,6 @@ flowchart LR
 FastAPI, Chroma, gpt-oss-120b on Groq, Docker, Google Cloud Run, Secret Manager
 
 ## Design choices
-- ## Design choices
 - **Only the closest experience goes into the letter.** The three jobs or projects nearest to the advert are retrieved, so the letter speaks to the job's requirements instead of repeating the whole CV.
 - **No LangChain in the rebuild.** The app makes three simple model calls, so calling the API directly means fewer dependencies and code that is easier to follow.
 - **Reducing false claims.** The prompt tells the model to use only the extracted facts and leave out missing skills. I added these rules after early tests produced details that weren't in the CV or advert. This lowers the risk but doesn't remove it.
