@@ -1,0 +1,20 @@
+Asha Verma
+Data Scientist
+
+Skills: Python, SQL, scikit-learn, time series forecasting, Docker
+
+Experience
+Data Scientist, Northwind Retail (2023 to present)
+- Built weekly sales forecasts in Python for 40 stores
+- Packaged the forecasting model with Docker
+
+Data Analyst, Bluebird Logistics (2021 to 2023)
+- Wrote SQL reports on delivery delays
+- Automated a monthly dashboard in Python
+
+Projects
+Document Question Answering
+- Answered questions about PDF files using embeddings and an LLM
+
+House Price Prediction
+- Compared regression models in scikit-learn on public data
