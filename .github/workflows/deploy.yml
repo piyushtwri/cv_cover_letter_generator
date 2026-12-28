@@ -16,3 +16,17 @@ jobs:
     - run: pip install -r requirements.txt
     - run: python -m pytest -q
 
+  deploy:
+      needs: test
+      runs-on: ubuntu-latest
+      permissions:
+        contents: read
+        id-token: write
+      steps:
+      - uses: actions/checkout@v7
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/186060736525/locations/global/workloadIdentityPools/github/providers/my-repo
+          service_account: github-deployer@piyushtwri-coverletter.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v3
+      - run: gcloud run deploy cover-letter --source . --region asia-south1 --project piyushtwri-coverletter --quiet

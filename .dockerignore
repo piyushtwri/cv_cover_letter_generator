@@ -5,3 +5,4 @@ __pycache__
 cv.txt
 *.pdf
 *.docx
+gha-creds-*.json
