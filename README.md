@@ -1,38 +1,39 @@
-# Cover Letter Generator for Job Applications
+# CV and Cover Letter Generator
 
-![Cover Letter Generator](cover_image.png) <!-- Optional: Add an image here -->
+Upload a CV and paste a job advert to get a cover letter based only on what the CV says.
 
-## Overview
+**Try it:** [live demo](https://cover-letter-186060736525.asia-south1.run.app/docs) (open POST /letter, choose "Try it out", and use `examples/sample_cv.txt`)
 
-This **Streamlit-based web application** enables users to generate **personalized cover letters** for job applications. By simply entering a job posting URL and listing the applicant's tech stack, the app extracts job details, matches the required skills with the applicant's projects, and generates a cover letter tailored to the specific role. This tool is designed for tech professionals who want to create targeted cover letters quickly and efficiently.
+## How it works
 
-## Features
+```mermaid
+flowchart LR
+    A[CV file] --> B[Extract jobs and projects]
+    C[Job advert] --> D[Extract requirements]
+    B --> E[Find closest experience with Chroma]
+    D --> E
+    E --> F[Write letter with LLM]
+```
 
-- **Job Posting Analysis**: Automatically extracts job descriptions and required skills from a job posting URL.
-- **Skill Matching**: Analyzes the skills needed for the role and matches them with the applicant’s tech stack.
-- **Project and Link Suggestions**: Recommends relevant projects from the applicant's portfolio, including links to showcase the work.
-- **Personalized Cover Letter Generation**: Uses AI to generate a custom cover letter that aligns with the job's requirements.
-- **User-Friendly Interface**: The web app is built with Streamlit, making it accessible and easy to use for both technical and non-technical users.
+## Built with
+FastAPI, Chroma, gpt-oss-120b on Groq, Docker, Google Cloud Run, Secret Manager
 
-## Technologies Used
+## Design choices
+- ## Design choices
+- **Only the closest experience goes into the letter.** The three jobs or projects nearest to the advert are retrieved, so the letter speaks to the job's requirements instead of repeating the whole CV.
+- **No LangChain in the rebuild.** The app makes three simple model calls, so calling the API directly means fewer dependencies and code that is easier to follow.
+- **Reducing false claims.** The prompt tells the model to use only the extracted facts and leave out missing skills. I added these rules after early tests produced details that weren't in the CV or advert. This lowers the risk but doesn't remove it.
 
-- **Streamlit**: Provides the interactive web interface.
-- **ChromaDB**: Used as a vector database to store and query tech stack information.
-- **LangChain**: Handles job description extraction and natural language generation.
-- **Python**: Backend development language for implementing functionality.
-- **pandas**: For data processing and manipulation.
+## Run it locally
+1. `pip install -r requirements.txt`
+2. Create `.env` with `GROQ_API_KEY=your_key`
+3. `uvicorn main:app --reload`, then open http://127.0.0.1:8000/docs
 
-## Installation
+## Limits
+- Always read the letter before sending it. The model can still make mistakes.
+- Scanned PDFs and tables in Word files aren't read.
+- CV text is sent to Groq. The app doesn't save it.
+- The job advert has to be pasted as text. Reading it from a public link is a possible next step.
 
-To get started with the Cover Letter Generator, follow these steps:
-
-### Prerequisites
-
-- **Python** (version 3.7 or higher)
-- **pip** (Python package installer)
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/yourusername/cover-letter-generator.git
-cd cover-letter-generator
+## History
+First built in October 2024 with Streamlit and LangChain. Rebuilt in December 2026 as a deployed API.
